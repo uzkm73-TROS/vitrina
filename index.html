@@ -46,6 +46,7 @@
   .preview { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 780; object-fit: cover; background: var(--surface); }
   .feature-copy { padding: clamp(1.35rem, 3.9vw, 3.8rem); }
   .category { font-size: .94rem; font-weight: 650; color: var(--muted); }
+  .feature .category { color: var(--accent); margin-bottom: .45rem; }
   .feature h2 { font-size: clamp(1.8rem, 3.8vw, 3.3rem); }
   .description { color: var(--muted); font-size: 1.0625rem; }
   .feature .description { margin-top: .75rem; color: #d7e3e3; }
@@ -77,6 +78,7 @@
   @media (max-width: 44rem) {
     .wrap { width: min(100% - 2rem, 36rem); }
     .feature, .grid { grid-template-columns: 1fr; }
+    .feature .button { margin-top: .85rem; }
     .feature-copy { padding: 1rem 1.25rem 1.35rem; }
     .comparison { max-width: none; }
     .card h3 { font-size: 1.6rem; }
@@ -105,8 +107,9 @@
       <input type="range" min="0" max="100" value="50" aria-label="Сравнить стрижку до и после" aria-describedby="compare-help">
     </div>
     <div class="feature-copy">
+      <p class="category">Демо-проект</p>
       <h2>Барбершоп «Латунь»</h2>
-      <p class="description" id="compare-help">Подвигайте ползунок, чтобы сравнить стрижку. В демо можно выбрать мастера и время.</p>
+      <p class="description" id="compare-help">Сайт помогает барбершопу упростить запись. Я добавил сравнение фото до и после стрижки, выбор мастера и времени.</p>
       <a class="button" href="https://uzkm73-tros.github.io/test-site-pokagy/demos/barbershop/" aria-label="Открыть демо: Барбершоп «Латунь»">Открыть демо</a>
     </div>
   </article>
