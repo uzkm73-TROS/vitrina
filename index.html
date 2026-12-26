@@ -30,15 +30,17 @@
   .jump { font-weight: 650; padding: .5rem 0; text-underline-offset: .22em; }
   .intro { padding-block: clamp(1.75rem, 4.5vw, 3.25rem) clamp(1.25rem, 2.5vw, 2rem); }
   h1 { font-size: clamp(2.5rem, 6.1vw, 4.8rem); font-weight: 750; }
-  .feature { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; background: var(--ink); color: #fff; }
-  .comparison { --split: 50%; position: relative; aspect-ratio: 1.38; isolation: isolate; overflow: hidden; background: #27221e; }
-  .comparison img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
-  .comparison .before { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+  .feature { display: grid; grid-template-columns: min(60%, 32rem) minmax(0, 1fr); align-items: center; background: var(--ink); color: #fff; }
+  .comparison { --split: 50%; position: relative; width: 100%; max-width: 32rem; justify-self: center; isolation: isolate; overflow: hidden; background: #27221e; }
+  .comparison img { display: block; width: 100%; height: auto; }
+  .comparison .before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
   .comparison-label { position: absolute; top: .7rem; border-radius: 100px; padding: .3rem .65rem; background: #1d2329; color: #fff; font-size: .9rem; font-weight: 650; }
   .comparison-label:first-of-type { left: .7rem; }
   .comparison-label:last-of-type { right: .7rem; }
-  .divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 3px; translate: -50% 0; background: #fff; }
-  .divider::after { content: '‹ ›'; display: grid; place-items: center; position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 2.75rem; aspect-ratio: 1; background: #fff; color: var(--ink); border-radius: 50%; font-size: 1.4rem; font-weight: 750; box-shadow: 0 0 0 1px #1d23294a; }
+  .divider { position: absolute; inset: 0; }
+  .divider::before { content: ''; position: absolute; inset-block: 0; left: var(--split); width: 3px; translate: -50% 0; background: #fff; }
+  .divider::after { content: '‹ ›'; display: grid; place-items: center; position: absolute; top: 83%; left: clamp(1.5rem, var(--split), 100% - 1.5rem); translate: -50% -50%; width: 2.75rem; aspect-ratio: 1; background: #fff; color: var(--ink); border-radius: 50%; font-size: 1.4rem; font-weight: 750; box-shadow: 0 0 0 1px #1d23294a; }
+  .comparison-label { z-index: 1; pointer-events: none; }
   .comparison input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
   .comparison:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: -5px; }
   .preview { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 780; object-fit: cover; background: var(--surface); }
@@ -64,7 +66,7 @@
     .wrap { width: min(100% - 2rem, 36rem); }
     .feature, .grid { grid-template-columns: 1fr; }
     .feature-copy { padding: 1rem 1.25rem 1.35rem; }
-    .comparison { aspect-ratio: 1.4; }
+    .comparison { max-width: none; }
     .card h3 { font-size: 1.6rem; }
   }
   @media (max-width: 23rem) {
@@ -183,9 +185,14 @@
 </main>
 <script>
   const slider = document.querySelector('.comparison input');
-  slider.addEventListener('input', () => {
+  const labels = document.querySelectorAll('.comparison-label');
+  function updateComparison() {
     slider.parentElement.style.setProperty('--split', slider.value + '%');
-  });
+    labels[0].hidden = slider.valueAsNumber < 20;
+    labels[1].hidden = slider.valueAsNumber > 74;
+  }
+  slider.addEventListener('input', updateComparison);
+  updateComparison();
 </script>
 </body>
 </html>
