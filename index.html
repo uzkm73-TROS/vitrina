@@ -47,6 +47,11 @@ h3{font-size:clamp(30px,3vw,42px);margin:17px 0}.about p{font-size:18px}.actions
 article:not([hidden]){grid-template-columns:1fr;gap:22px;padding:32px 0}.stage{border-radius:16px}.about p{font-size:16px}h3{margin:12px 0}.filters{margin-top:18px;gap:6px}.filters button{padding:8px 13px;font-size:14px}.actions{margin-top:17px}.contact{padding:36px 0}.contact .button{width:100%}}
 @media(max-width:385px){.masthead svg,.author b{display:none}.actions a{width:100%}.masthead .button{padding-inline:10px}.layout{padding-top:18px}.filters button{padding-inline:11px}}
 .filters button{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+
+.filters button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.filters .filter-count{display:inline-grid;place-items:center;min-width:1.55em;height:1.55em;padding:0 .32em;border-radius:20px;background:rgba(31,83,79,.09);font-size:.9em;font-weight:650;font-variant-numeric:tabular-nums;line-height:1;flex:none}
+.filters [aria-pressed=true] .filter-count{background:rgba(255,255,255,.19)}
+@media(max-width:600px){.filters button{padding-inline:10px;gap:5px}}
 </style></head>
 <body><header class="masthead wrap">
   <span class="author"><b>М</b> Михаил Узких</span>
@@ -190,16 +195,22 @@ all('.fan,.stage').forEach(el=>observer.observe(el));
 setInterval(()=>{if(!paused&&!document.hidden&&fan.classList.contains('active')&&++elapsed>=48)cycle(1)},250);
 const filters=$('.filters'),cards=all('#works article');
 const labels=new Map([['все','Все']]);
+const counts=new Map([['Все',cards.length]]);
 for(const card of cards){
  const label=(card.dataset.group||'').trim().replace(/\s+/gu,' ')||'Другие';
  const key=label.toLocaleLowerCase('ru').replace(/ё/g,'е');
  if(!labels.has(key))labels.set(key,label);
  card.dataset.group=key==='все'?'Другие':labels.get(key);
 }
-for(const label of new Set(['Все',...cards.map(card=>card.dataset.group)])){
+for(const {dataset:{group}} of cards)counts.set(group,(counts.get(group)||0)+1);
+for(const [label,total] of counts){
  const b=document.createElement('button');
  b.type='button';
  b.textContent=label;
+ const badge=document.createElement('span');
+ badge.className='filter-count';
+ badge.textContent=String(total);
+ b.append(' ',badge);
  b.setAttribute('aria-pressed',label==='Все');
  b.onclick=()=>{
    for(const button of filters.children)button.setAttribute('aria-pressed',button===b);
