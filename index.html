@@ -78,6 +78,44 @@ article:not([hidden]){grid-template-columns:1fr;gap:22px;padding:32px 0}.stage{b
 .copy .button{flex-wrap:nowrap;white-space:nowrap}
 @media(max-width:385px){.copy .button{gap:7px;padding-inline:14px}.copy .button span{margin-left:0}}
 @media(max-width:640px){[data-copy-demo]{width:100%}}
+
+.channel-btn,.channel-links>*{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;font:600 15px/1.3 "Segoe UI",Arial,sans-serif;cursor:pointer;border:0;border-radius:32px;text-decoration:none;text-align:center}
+.channel-talk{background:var(--ink);color:white}
+.channel-share{background:#d7f6f1;color:#075e56}
+.channel-share:after{content:"↗";margin-left:7px}
+.channel-btn:hover,.channel-links>*:hover{filter:brightness(.92)}
+.channel-btn:focus-visible,.channel-panel :focus-visible{outline:3px solid #3095eb;outline-offset:3px}
+.contact .channel-talk,.final .channel-talk{background:white;color:var(--ink)}
+.channel-panel{position:fixed;inset:0;box-sizing:border-box;width:min(390px,94vw);max-height:92dvh;margin:auto;padding:26px 20px 20px;background:#fff;color:#102c2e;border:0;border-radius:24px;box-shadow:0 20px 70px #102c2e33;overflow:auto;text-align:left}
+.channel-panel::backdrop{background:#0b252999;backdrop-filter:blur(4px)}
+.channel-close{position:absolute;top:8px;right:8px;width:44px;height:44px;font:26px/1 Arial;background:transparent;color:inherit;border:0;cursor:pointer}
+.channel-panel h2{font:700 23px/1.18 "Segoe UI",Arial,sans-serif;letter-spacing:-.03em;padding-right:25px;margin:0}
+.channel-panel p{margin:10px 0 0;font:15px/1.45 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere;color:#415659}
+.channel-panel .channel-sub{font-weight:600;color:#00746b}
+.channel-links{display:grid;gap:9px;margin:20px 0 14px}
+.channel-links>*{color:white}
+.channel-tg{background:#046994}.channel-wa{background:#087048}.channel-max{background:linear-gradient(115deg,#075ace,#613cb3)}
+.channel-links .channel-copy{color:#0a5556;background:#e5f5f3}
+.channel-panel textarea{width:100%;margin-top:8px;font-size:16px}
+#topContact{display:flex;gap:8px;flex-wrap:wrap}
+.masthead .channel-share{margin-left:-20px}
+.contact h2{margin-right:auto}
+@media(max-width:900px){
+.masthead .jump,.top:has(.channel-btn) .works-nav{display:none}
+.masthead .channel-share{margin-left:0}
+.masthead .channel-talk{margin-left:auto}
+}
+@media(max-width:670px){
+.masthead:has(.channel-btn),.top:has(.channel-btn) .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding-block:9px}
+.top:has(.channel-btn){position:relative}
+.masthead .author,.top:has(.channel-btn) .brand{width:100%;justify-content:center}
+.masthead .author b,.top:has(.channel-btn) .brand i{display:none}
+.masthead .channel-talk{margin-left:0}
+.masthead .channel-btn,#topContact .channel-btn{font-size:14px;padding:9px 11px;min-height:44px}
+.masthead .channel-share:after,#topContact .channel-share:after{display:none}
+.actions .channel-btn,.case-actions .channel-btn,.direction-actions .channel-btn,.contact .channel-btn,.final .channel-btn{width:100%}
+.actions .button,.case-actions .open{width:100%;justify-content:center}
+}
 </style></head>
 <body><header class="masthead wrap">
   <span class="author"><b>М</b> Михаил Узких</span>
@@ -209,7 +247,7 @@ article:not([hidden]){grid-template-columns:1fr;gap:22px;padding:32px 0}.stage{b
 </div></article>
 </section></main><footer class="contact">
   <div class="wrap">
-    <h2>Напишите мне в Telegram</h2>
+    <h2>Обсудим ваш проект?</h2>
     <a class="button" href="https://t.me/MikhailUzk?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB!%20%D0%9C%D0%BD%D0%B5%20%D0%BF%D0%BE%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B8%D1%81%D1%8C%20%D0%B2%D0%B0%D1%88%D0%B8%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0.%0Ahttps%3A%2F%2Fuzkm73-tros.github.io%2Fvitrina%2F" rel="noreferrer">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.8 3.4 18.6 20c-.2 1.1-.9 1.4-1.8.8l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.9-9c.4-.4-.1-.6-.6-.3L5.4 13 0.9 11.6c-1-.3-1-1 .2-1.5l19.1-7.4c.9-.3 1.8.1 1.6.7Z"/></svg>
       Обсудить проект
@@ -217,7 +255,7 @@ article:not([hidden]){grid-template-columns:1fr;gap:22px;padding:32px 0}.stage{b
   </div>
 </footer>
 
-<script>const publicRoot="https://uzkm73-tros.github.io/vitrina/";const sets=[[3,0,2],[5,1,7],[6,4,8],[9,11,10]];
+<script>const channels={"max":"https://max.ru/u/f9LHodD0cOIITW-xS6bX8Yl3BIyTq-i9AsdAEz3J4kuwpH7F1Y6VCnIqZm8","whatsapp":"79826312192"};const commonDraft="Здравствуйте, Михаил! Мне понравились ваши работы. Хочу обсудить сайт для своего бизнеса.\nhttps://uzkm73-tros.github.io/vitrina/";const publicRoot="https://uzkm73-tros.github.io/vitrina/";const sets=[[3,0,2],[5,1,7],[6,4,8],[9,11,10]];
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const fan=$('.fan'),sources=all('article .phone img').map(el=>el.src);
 let group=0,elapsed=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -388,4 +426,106 @@ document.querySelectorAll('[data-copy-demo]').forEach(btn=>{
    }
  });
 });
-</script></body></html>
+
+function addChannels(contacts,home,common,owner){
+ const digits=String(contacts.whatsapp||'').trim().replace(/^https?:\/\/wa\.me\//i,'').split('?')[0].replace(/[() +\-]/g,'');
+ const wa=/^[1-9]\d{6,14}$/.test(digits)?digits:'';
+ let max='';
+ try{
+   const u=new URL(contacts.max);
+   if(u.origin==='https://max.ru'&&!u.username&&!u.password&&u.pathname.length>1&&!u.pathname.startsWith('/:'))max=u.href;
+ }catch{}
+ const shareIntro='Посмотрите примеры сайтов для малого бизнеса. Откройте демо и попробуйте выбрать услугу или рассчитать стоимость.';
+ const create=(tag,cls,label)=>{
+   const el=document.createElement(tag);el.className=cls;if(label)el.textContent=label;return el;
+ };
+ const panel=create('dialog','channel-panel');
+ panel.setAttribute('aria-labelledby','channelHeading');
+ panel.innerHTML='<button type="button" class="channel-close" aria-label="Закрыть">×</button><h2 id="channelHeading"></h2><p class="channel-sub"></p><div class="channel-links"></div><p class="channel-note" role="status"></p><textarea aria-label="Текст для копирования" rows="5" readonly hidden></textarea>';
+ document.body.append(panel);
+ panel.querySelector('button').onclick=()=>panel.close();
+ panel.onclick=e=>{
+   if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}
+ };
+ const note=panel.querySelector('.channel-note'),field=panel.querySelector('textarea'),links=panel.querySelector('.channel-links');
+ function show(mode,title,tg,text){
+   panel.querySelector('h2').textContent=mode?'Обсудить проект':'Поделиться';
+   panel.querySelector('.channel-sub').textContent=title;
+   links.replaceChildren();field.hidden=true;field.value='';
+   note.textContent=mode&&max?'Для MAX скопируйте сообщение и вставьте его в чат.':mode?'Выберите мессенджер.':'Выберите мессенджер, затем получателя.';
+   function add(label,url,key){
+     const a=create('a','channel-'+key,label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);return a;
+   }
+   if(tg)add('Telegram',tg,'tg');
+   const encoded=encodeURIComponent(text);
+   if(!mode||wa)add('WhatsApp','https://wa.me/'+(mode?wa:'')+'?text='+encoded,'wa');
+   if(!mode){
+     const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||navigator.userAgentData?.mobile;
+     add('MAX',(mobile?'https://max.ru':'https://web.max.ru')+'/:share?text='+encoded,'max');
+     const backup=create('button','channel-copy','Скопировать текст и ссылку');
+     backup.type='button';links.append(backup);
+     backup.onclick=async()=>{
+       try{await navigator.clipboard.writeText(text);note.textContent='Текст и ссылка скопированы. Вставьте их в нужный чат.'}
+       catch{note.textContent='Скопируйте выделенный текст вручную.';field.hidden=false;field.value=text;field.focus();field.select()}
+     };
+     note.textContent='Если MAX не откроется, скопируйте текст и вставьте его в чат.';
+   }
+   else if(max){
+     const copy=create('button','channel-max','MAX · Скопировать текст');
+     copy.type='button';links.append(copy);
+     copy.onclick=async()=>{
+       copy.disabled=true;
+       let copied=false;
+       try{await navigator.clipboard.writeText(text);copied=true}catch{}
+       if(!copy.isConnected||!panel.open)return;
+       const next=add('Открыть MAX',max,'max');
+       copy.remove();
+       if(copied){note.textContent='Текст скопирован. Откройте MAX и вставьте его в чат.';next.focus()}
+       else{note.textContent='Скопируйте выделенный текст вручную и откройте MAX.';field.hidden=false;field.value=text;field.focus();field.select()}
+     };
+   }
+   panel.showModal();
+ }
+ function trigger(mode,title,read){
+   const label=mode?'Обсудить проект':'Поделиться';
+   const button=create('button',mode?'channel-btn channel-talk':'channel-btn channel-share',label);
+   button.type='button';button.setAttribute('aria-haspopup','dialog');
+   button.setAttribute('aria-label',label+': '+title);
+   button.onclick=()=>show(mode,title,...read());
+   return button;
+ }
+ function mount(box,card){
+   if(!box)return;
+   const title=card?card.querySelector('h3').textContent.trim():'Витрина сайтов';
+   const open=card?.querySelector('a.button,a.open');
+   const old=box.querySelector('a[href^="https://t.me/"]:not(.project-share):not([target])');
+   const share=box.querySelector('a.project-share');
+   const direct=card?open?.href:home;
+   const fallback=card?'Здравствуйте, '+owner+'! Мне понравилась работа «'+title+'». Хочу обсудить похожий проект.\n'+direct:common;
+   if((old||wa||max)&&(!card||share)){
+     const text=old?new URL(old.href).searchParams.get('text'):fallback;
+     const talk=trigger(true,title,()=>[old?.href,text]);
+     if(old)old.replaceWith(talk);else box.append(talk);
+   }
+   if(share||(!card&&home)){
+     const url=new URL(share?share.href:'https://t.me/share/url');
+     if(!share){url.searchParams.set('url',home);url.searchParams.set('text',shareIntro)}
+     const send=trigger(false,title,()=>[url.href,url.searchParams.get('text')+'\n'+url.searchParams.get('url')]);
+     if(share)share.replaceWith(send);else box.append(send);
+   }
+ }
+ mount(document.querySelector('.masthead,#topContact'));
+ mount(document.querySelector('.contact .wrap,[data-cta]'));
+ document.querySelectorAll('article').forEach(card=>mount(card.querySelector('.actions,.case-actions'),card));
+ const direction=document.getElementById('shareDirection');
+ if(direction?.href){
+   const send=trigger(false,'Выбранное направление',()=>{
+     const url=new URL(direction.href);
+     return [url.href,url.searchParams.get('text')+'\n'+url.searchParams.get('url')];
+   });
+   direction.after(send);
+   direction.hidden=true;
+ }
+}
+
+addChannels(channels,publicRoot,commonDraft,'Михаил');</script></body></html>
