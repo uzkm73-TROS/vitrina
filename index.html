@@ -86,7 +86,7 @@ article:not([hidden]){grid-template-columns:1fr;gap:22px;padding:32px 0}.stage{b
 .channel-btn:hover,.channel-links>*:hover{filter:brightness(.92)}
 .channel-btn:focus-visible,.channel-panel :focus-visible{outline:3px solid #3095eb;outline-offset:3px}
 .contact .channel-talk,.final .channel-talk{background:white;color:var(--ink)}
-.channel-panel{position:fixed;inset:0;box-sizing:border-box;width:min(390px,94vw);max-height:92dvh;margin:auto;padding:26px 20px 20px;background:#fff;color:#102c2e;border:0;border-radius:24px;box-shadow:0 20px 70px #102c2e33;overflow:auto;text-align:left}
+.channel-panel{position:fixed;inset:0;box-sizing:border-box;width:min(460px,94vw);max-height:92dvh;margin:auto;padding:26px 20px 20px;background:#fff;color:#102c2e;border:0;border-radius:24px;box-shadow:0 20px 70px #102c2e33;overflow:auto;text-align:left}
 .channel-panel::backdrop{background:#0b252999;backdrop-filter:blur(4px)}
 .channel-close{position:absolute;top:8px;right:8px;width:44px;height:44px;font:26px/1 Arial;background:transparent;color:inherit;border:0;cursor:pointer}
 .channel-panel h2{font:700 23px/1.18 "Segoe UI",Arial,sans-serif;letter-spacing:-.03em;padding-right:25px;margin:0}
@@ -116,6 +116,19 @@ article:not([hidden]){grid-template-columns:1fr;gap:22px;padding:32px 0}.stage{b
 .actions .channel-btn,.case-actions .channel-btn,.direction-actions .channel-btn,.contact .channel-btn,.final .channel-btn{width:100%}
 .actions .button,.case-actions .open{width:100%;justify-content:center}
 }
+.channel-preview{margin-top:14px;padding:14px 16px;background:#eff9f7;border-radius:16px;overflow-wrap:anywhere;font:15px/1.45 "Segoe UI",Arial,sans-serif}
+.channel-preview strong{font-size:13px;color:#18655e}
+.channel-preview p{white-space:pre-wrap;color:#173b39;margin:6px 0}
+.channel-preview a{color:#00685f;text-decoration:underline;text-underline-offset:3px}
+.channel-panel:has(.channel-preview:not([hidden])) .channel-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 10px}
+.channel-preview:not([hidden])+.channel-links>*{padding-inline:3px;font-size:14px}
+.channel-links .channel-copy{grid-column:1/-1}
+@media(max-width:370px){.channel-panel{padding:18px 12px 12px}.channel-preview{padding:10px 12px}.channel-preview:not([hidden])+.channel-links>*{font-size:13px}}
+
+article .button{background:#ade4d7;color:#124f49}
+article .button:hover{background:#96daca}
+.channel-talk,.contact .channel-talk{background:#e8e4f7;color:#51416f}
+.channel-talk:hover,.contact .channel-talk:hover{background:#dad3f2;filter:none}
 </style></head>
 <body><header class="masthead wrap">
   <span class="author"><b>М</b> Михаил Узких</span>
@@ -441,7 +454,7 @@ function addChannels(contacts,home,common,owner){
  };
  const panel=create('dialog','channel-panel');
  panel.setAttribute('aria-labelledby','channelHeading');
- panel.innerHTML='<button type="button" class="channel-close" aria-label="Закрыть">×</button><h2 id="channelHeading"></h2><p class="channel-sub"></p><div class="channel-links"></div><p class="channel-note" role="status"></p><textarea aria-label="Текст для копирования" rows="5" readonly hidden></textarea>';
+ panel.innerHTML='<button type="button" class="channel-close" aria-label="Закрыть">×</button><h2 id="channelHeading"></h2><p class="channel-sub"></p><div class="channel-preview" hidden><strong>Предпросмотр сообщения</strong><p></p><a target="_blank" rel="noopener noreferrer"></a></div><div class="channel-links"></div><p class="channel-note" role="status"></p><textarea aria-label="Текст для копирования" rows="5" readonly hidden></textarea>';
  document.body.append(panel);
  panel.querySelector('button').onclick=()=>panel.close();
  panel.onclick=e=>{
@@ -451,6 +464,14 @@ function addChannels(contacts,home,common,owner){
  function show(mode,title,tg,text){
    panel.querySelector('h2').textContent=mode?'Обсудить проект':'Поделиться';
    panel.querySelector('.channel-sub').textContent=title;
+   const preview=panel.querySelector('.channel-preview'),link=preview.querySelector('a');
+   preview.hidden=mode;
+   const split=mode?-1:text.lastIndexOf('\n');
+   const address=split<0?'':text.slice(split+1);
+   preview.querySelector('p').textContent=mode?'':split<0?text:text.slice(0,split);
+   link.textContent=address;
+   link.removeAttribute('href');
+   if(/^https?:\/\//i.test(address))link.href=address;
    links.replaceChildren();field.hidden=true;field.value='';
    note.textContent=mode&&max?'Для MAX скопируйте сообщение и вставьте его в чат.':mode?'Выберите мессенджер.':'Выберите мессенджер, затем получателя.';
    function add(label,url,key){
@@ -484,7 +505,7 @@ function addChannels(contacts,home,common,owner){
        else{note.textContent='Скопируйте выделенный текст вручную и откройте MAX.';field.hidden=false;field.value=text;field.focus();field.select()}
      };
    }
-   panel.showModal();
+   panel.showModal();panel.scrollTop=0;
  }
  function trigger(mode,title,read){
    const label=mode?'Обсудить проект':'Поделиться';
